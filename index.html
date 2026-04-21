@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brigiani | Witty Self-Help for Women Who Overthink</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* Header */
+        header {
+            background: #f8f9fa;
+            padding: 20px 0;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: #2c5aa0;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #2c5aa0 0%, #1e3c72 100%);
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            font-weight: 800;
+            line-height: 1.2;
+        }
+
+        .hero .subheading {
+            font-size: 20px;
+            margin-bottom: 30px;
+            opacity: 0.95;
+            line-height: 1.4;
+        }
+
+        /* Opt-in Section */
+        .optIn {
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            margin-top: 40px;
+        }
+
+        .optIn h3 {
+            font-size: 18px;
+            margin-bottom: 15px;
+            color: #2c5aa0;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #2c5aa0;
+            box-shadow: 0 0 0 3px rgba(44, 90, 160, 0.1);
+        }
+
+        .cta-button {
+            width: 100%;
+            padding: 14px;
+            background: #2c5aa0;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .cta-button:hover {
+            background: #1e3c72;
+        }
+
+        .form-note {
+            font-size: 12px;
+            color: #666;
+            margin-top: 10px;
+        }
+
+        /* Social Proof */
+        .proof {
+            background: #f8f9fa;
+            padding: 40px 20px;
+            text-align: center;
+            border-top: 1px solid #e9ecef;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .proof-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .proof-item {
+            text-align: center;
+        }
+
+        .proof-item .number {
+            font-size: 36px;
+            font-weight: 800;
+            color: #2c5aa0;
+        }
+
+        .proof-item .label {
+            font-size: 14px;
+            color: #666;
+            margin-top: 5px;
+        }
+
+        /* Books Section */
+        .books-section {
+            padding: 60px 20px;
+        }
+
+        .books-section h2 {
+            font-size: 36px;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .books-section .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 50px;
+            font-size: 16px;
+        }
+
+        .books-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .book-card {
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .book-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+        }
+
+        .book-cover {
+            width: 100%;
+            height: 280px;
+            background: linear-gradient(135deg, #2c5aa0, #1e3c72);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            font-weight: 700;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .book-info {
+            padding: 25px;
+        }
+
+        .book-info h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+            line-height: 1.3;
+        }
+
+        .book-rating {
+            font-size: 14px;
+            color: #f59e0b;
+            margin-bottom: 10px;
+        }
+
+        .book-description {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .book-link {
+            color: #2c5aa0;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .book-link:hover {
+            text-decoration: underline;
+        }
+
+        /* About Section */
+        .about {
+            background: #f8f9fa;
+            padding: 60px 20px;
+        }
+
+        .about h2 {
+            font-size: 36px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .about-content {
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        .about-content p {
+            margin-bottom: 20px;
+            font-size: 16px;
+        }
+
+        /* Footer CTA */
+        .footer-cta {
+            background: #2c5aa0;
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .footer-cta h2 {
+            font-size: 32px;
+            margin-bottom: 20px;
+        }
+
+        .footer-cta p {
+            font-size: 18px;
+            margin-bottom: 30px;
+            opacity: 0.95;
+        }
+
+        .footer-cta .cta-button {
+            display: inline-block;
+            width: auto;
+            padding: 16px 40px;
+            background: white;
+            color: #2c5aa0;
+            font-weight: 700;
+        }
+
+        .footer-cta .cta-button:hover {
+            background: #f0f0f0;
+        }
+
+        /* Footer */
+        footer {
+            background: #1a1a1a;
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        footer a {
+            color: #2c5aa0;
+            text-decoration: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .hero .subheading {
+                font-size: 18px;
+            }
+
+            .books-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="logo">Brigiani</div>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Your Life Is Too Short for Generic Self-Help</h1>
+            <p class="subheading">Join 1,000+ women escaping overthinking, perfectionism, and self-doubt with witty, no-BS guides.</p>
+
+            <div class="optIn">
+                <h3>📖 Get FREE Book Excerpt + Weekly Insights</h3>
+                <form action="https://www.mailerlite.com/webforms/submit/..." method="POST">
+                    <div class="form-group">
+                        <input type="email" name="email" placeholder="Your email address" required>
+                        <input type="submit" value="Get Free Book Now" class="cta-button">
+                    </div>
+                    <p class="form-note">Unsubscribe anytime. No spam, just witty insights.</p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Social Proof -->
+    <section class="proof">
+        <div class="container">
+            <h2 style="font-size: 24px; margin-bottom: 0;">What Readers Say</h2>
+            <div class="proof-grid">
+                <div class="proof-item">
+                    <div class="number">4.5★</div>
+                    <div class="label">Amazon Rating</div>
+                </div>
+                <div class="proof-item">
+                    <div class="number">#194</div>
+                    <div class="label">in Humor & Self-Help</div>
+                </div>
+                <div class="proof-item">
+                    <div class="number">37+</div>
+                    <div class="label">Women Reading Now</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Books Section -->
+    <section class="books-section">
+        <div class="container">
+            <h2>Currently Reading</h2>
+            <p class="subtitle">New stories every month for women who are tired of feeling not enough.</p>
+
+            <div class="books-grid">
+                <!-- Book 1 -->
+                <div class="book-card">
+                    <div class="book-cover">How to Stop Overthinking About Bananas</div>
+                    <div class="book-info">
+                        <h3>How to Stop Overthinking About Bananas</h3>
+                        <div class="book-rating">★★★★★ 4.5/5 (10 reviews)</div>
+                        <p class="book-description">A ridiculously profound guide to not taking life so seriously.</p>
+                        <a href="https://www.amazon.com/gp/product/B0FXNHMFKM" class="book-link">Read on Amazon →</a>
+                    </div>
+                </div>
+
+                <!-- Book 2 -->
+                <div class="book-card">
+                    <div class="book-cover" style="background: linear-gradient(135deg, #10b981, #059669);">How to Tell If Your Mirror Is Judging You</div>
+                    <div class="book-info">
+                        <h3>How to Tell If Your Mirror Is Judging You</h3>
+                        <div class="book-rating">★★★★★ 4.5/5</div>
+                        <p class="book-description">Fire Your Inner Judge: A Self-Love, Body Image & Confidence Reset.</p>
+                        <a href="#" class="book-link">Read on Amazon →</a>
+                    </div>
+                </div>
+
+                <!-- Book 3 -->
+                <div class="book-card">
+                    <div class="book-cover" style="background: linear-gradient(135deg, #6366f1, #4f46e5);">From Shadow To Spotlight</div>
+                    <div class="book-info">
+                        <h3>From Shadow To Spotlight</h3>
+                        <div class="book-rating">★★★★★ Coming Soon</div>
+                        <p class="book-description">How to Train Your Shadow for Public Speaking.</p>
+                        <a href="#" class="book-link">Notify Me →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about">
+        <div class="container">
+            <h2>About Brigiani</h2>
+            <div class="about-content">
+                <p>
+                    Hi, I'm <strong>Brigiani</strong> — a writer, coach, and professional overthinker who spent way too long waiting for permission to be myself.
+                </p>
+                <p>
+                    My books aren't self-help for people who have it figured out. They're for women like us: smart, funny, self-aware, and absolutely drowning in our own thoughts.
+                </p>
+                <p>
+                    Every book is a conversation, not a lecture. Witty. Punchy. Real. No generic platitudes, no toxic positivity — just honest insights wrapped in humor that actually lands.
+                </p>
+                <p>
+                    <strong>Welcome to the club.</strong> You're in good company.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer CTA -->
+    <section class="footer-cta">
+        <div class="container">
+            <h2>Ready to Stop Overthinking?</h2>
+            <p>Join our weekly newsletter for free book excerpts, witty insights, and early access to new releases.</p>
+            <button class="cta-button">Get Started Free</button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Brigiani. Helping women overthinkers since 2025.</p>
+            <p><a href="#">Privacy</a> | <a href="#">Terms</a> | <a href="#">Contact</a></p>
+        </div>
+    </footer>
+
+    <!-- MailerLite Script (Replace with your actual form ID) -->
+    <script>
+        // MailerLite Form Integration
+        // Replace the form action above with your actual MailerLite form URL
+        // Instructions:
+        // 1. Go to MailerLite > Forms > Create New > Embedded Form
+        // 2. Copy the form code
+        // 3. Replace the form action="https://www.mailerlite.com/webforms/submit/..." with your actual URL
+    </script>
+</body>
+</html>
